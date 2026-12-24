@@ -1,0 +1,22 @@
+name: Build Web ZIP
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package web app
+        run: zip -r doka-pack-web.zip index.html
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: doka-pack-web
+          path: doka-pack-web.zip
